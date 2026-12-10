@@ -1,0 +1,6 @@
+---
+paquete_bd: mariadb-server
+servicio_bd: mariadb
+puerto_bd: 3306
+nombre_bd_tienda: tienda_db
+usuario_bd_tienda: tienda_user

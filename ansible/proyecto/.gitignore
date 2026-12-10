@@ -1,0 +1,11 @@
+# Ficheros de contraseña de Ansible Vault 
+.vault_pass
+vault_pass.txt
+*.vault_pass
+
+# Archivos temporales y de respaldo
+*.retry
+*.swp
+*~
+__pycache__/
+.DS_Store

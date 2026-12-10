@@ -1,0 +1,5 @@
+---
+paquete_web: nginx
+servicio_web: nginx
+puerto_web: 80
+ruta_web_tienda: /var/www/tienda

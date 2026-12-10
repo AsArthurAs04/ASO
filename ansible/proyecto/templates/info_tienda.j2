@@ -1,0 +1,10 @@
+========================================
+{{ nombre_tienda }}
+========================================
+Host / Alias : {{ inventory_hostname }}
+Rol          : {{ rol_nodo }}
+Entorno      : {{ entorno_nodo }}
+Hostname real: {{ ansible_facts['hostname'] }}
+Sistema      : {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+IP principal : {{ ansible_facts['default_ipv4']['address'] | default('no disponible') }}
+========================================

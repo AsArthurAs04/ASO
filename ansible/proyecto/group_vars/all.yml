@@ -1,0 +1,6 @@
+---
+nombre_tienda: "Tienda Online Mediterráneo"
+directorios_tienda:
+  - /opt/tienda/catalogo
+  - /opt/tienda/pedidos
+  - /opt/tienda/backups

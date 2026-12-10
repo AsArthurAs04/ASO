@@ -1,0 +1,69 @@
+---
+- name: Play 1 - Preparación base y plantilla común en la tienda online
+  hosts: all
+  become: true
+  vars_files:
+    - vault.yml
+
+  tasks:
+    - name: Crear directorios base de la tienda mediante bucle
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ ansible_user | default('ubuntu') }}"
+        group: "{{ ansible_user | default('ubuntu') }}"
+        mode: "0755"
+      loop: "{{ directorios_tienda }}"
+
+    - name: Comprobar si existe el directorio /etc/tienda
+      ansible.builtin.stat:
+        path: /etc/tienda
+      register: estado_dir_tienda
+
+    - name: Crear /etc/tienda si aún no existe
+      ansible.builtin.file:
+        path: /etc/tienda
+        state: directory
+        mode: "0755"
+      when: not estado_dir_tienda.stat.exists
+
+    - name: Generar fichero informativo con plantilla Jinja2 y hechos
+      ansible.builtin.template:
+        src: templates/info_tienda.j2
+        dest: /etc/tienda/info_tienda.txt
+        mode: "0644"
+      notify: Registrar cambio de configuracion tienda
+
+  handlers:
+    - name: Registrar cambio de configuracion tienda
+      ansible.builtin.debug:
+        msg: "Se ha actualizado la información de {{ nombre_tienda }} en {{ inventory_hostname }}"
+
+- name: Play 2 - Configuración específica de servidores web y base de datos
+  hosts: webservers:dbservers
+  become: true
+  vars_files:
+    - vault.yml
+
+  tasks:
+    - name: Instalar servidor web en nodos webservers
+      ansible.builtin.apt:
+        name: "{{ paquete_web }}"
+        state: present
+        update_cache: true
+      when: "'webservers' in group_names"
+
+    - name: Instalar servidor de base de datos en nodos dbservers
+      ansible.builtin.apt:
+        name: "{{ paquete_bd }}"
+        state: present
+        update_cache: true
+      when: "'dbservers' in group_names"
+
+    - name: Guardar configuración de conexión ocultando secretos en el log
+      ansible.builtin.lineinfile:
+        path: /etc/tienda/conexion.conf
+        line: "BD_HOST={{ ansible_facts['default_ipv4']['address'] | default('localhost') }} DB_NAME={{ nombre_bd_tienda | default('tienda_db') }} DB_PASS={{ clave_secreta_bd }}"
+        create: true
+        mode: "0600"
+      no_log: true
