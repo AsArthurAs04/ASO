@@ -1,10 +1,12 @@
 all:
+  vars:
+    ansible_user: admin01
   children:
     webservers:
       hosts:
         tienda-web:
-          ansible_host: 192.168.56.10
+          ansible_host: 192.168.0.149
     dbservers:
       hosts:
         tienda-bd:
-          ansible_host: 192.168.56.11
+          ansible_host: 192.168.0.151

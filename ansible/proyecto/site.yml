@@ -63,7 +63,10 @@
     - name: Guardar configuración de conexión ocultando secretos en el log
       ansible.builtin.lineinfile:
         path: /etc/tienda/conexion.conf
-        line: "BD_HOST={{ ansible_facts['default_ipv4']['address'] | default('localhost') }} DB_NAME={{ nombre_bd_tienda | default('tienda_db') }} DB_PASS={{ clave_secreta_bd }}"
+        line: >-
+          BD_HOST={{ ansible_facts['default_ipv4']['address'] | default('localhost') }}
+          DB_NAME={{ nombre_bd_tienda | default('tienda_db') }}
+          DB_PASS={{ clave_secreta_bd }}
         create: true
         mode: "0600"
       no_log: true
